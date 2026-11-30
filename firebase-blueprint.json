@@ -1,0 +1,661 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized administrator registry entry keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": ["assistant_admin", "super_admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "CustomerPublic": {
+      "title": "CustomerPublic",
+      "description": "Non-PII customer account metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["ar", "en"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "suspended"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "preferredLanguage", "status", "createdAt", "updatedAt"]
+    },
+    "CustomerPrivate": {
+      "title": "CustomerPrivate",
+      "description": "Isolated PII profile for a customer account.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Architectural building asset category.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "nameAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "descriptionEn": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "descriptionAr": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "slug", "nameEn", "nameAr", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Publicly visible architectural 3D asset metadata without private download URLs.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "nameAr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "descriptionEn": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 5000
+        },
+        "descriptionAr": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 5000
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "softwareCompatibility": {
+          "type": "array"
+        },
+        "fileFormats": {
+          "type": "array"
+        },
+        "fileSize": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "priceEgp": {
+          "type": "number"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "previewImages": {
+          "type": "array"
+        },
+        "screenshots": {
+          "type": "array"
+        },
+        "downloadInfoEn": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "downloadInfoAr": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "productCode",
+        "nameEn",
+        "nameAr",
+        "descriptionEn",
+        "descriptionAr",
+        "category",
+        "softwareCompatibility",
+        "fileFormats",
+        "fileSize",
+        "priceEgp",
+        "available",
+        "published",
+        "featured",
+        "previewImages",
+        "screenshots",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductAsset": {
+      "title": "ProductAsset",
+      "description": "Protected downloadable archive location accessible only to admins or licensed buyers.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storagePath": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "downloadUrl": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "fileSize": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["productId", "fileName", "fileSize", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer digital marketplace order.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "items": {
+          "type": "array"
+        },
+        "totalEgp": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["EGP"]
+        },
+        "paymentMode": {
+          "type": "string",
+          "enum": ["test_mode", "configured"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending_test", "awaiting_payment", "paid", "cancelled"]
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["pending", "processing", "completed", "cancelled"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "orderNumber",
+        "userId",
+        "customerName",
+        "items",
+        "totalEgp",
+        "currency",
+        "paymentMode",
+        "paymentStatus",
+        "orderStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DownloadPermission": {
+      "title": "DownloadPermission",
+      "description": "Admin-managed entitlement linking a customer to a downloadable 3D asset.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 256,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productCode": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "productNameEn": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "productNameAr": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "grantedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "productId",
+        "enabled",
+        "grantedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer inquiry sent via the Contact Us page.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 3000
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "SiteSetting": {
+      "title": "SiteSetting",
+      "description": "Storefront configuration including payment provider readiness.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "paymentProviderConfigured": {
+          "type": "boolean"
+        },
+        "paymentProviderName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "testModeEnabled": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "paymentProviderConfigured", "testModeEnabled", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Website announcements and studio notices managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "titleEn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "titleAr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "bodyEn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        "bodyAr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "titleEn", "titleAr", "bodyEn", "bodyAr", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable security and administrative audit log entries.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "actorRole": {
+          "type": "string",
+          "enum": ["super_admin", "assistant_admin", "customer", "anonymous"]
+        },
+        "action": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["info", "warning", "security"]
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "actorId", "actorRole", "action", "severity", "detail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin users"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/CustomerPublic" },
+      "description": "Non-PII customer account documents"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/CustomerPrivate" },
+      "description": "Isolated PII profile for customers"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Building asset categories manageable by admins"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Architectural 3D product catalog metadata"
+    },
+    "/productAssets/{productId}": {
+      "schema": { "$ref": "#/entities/ProductAsset" },
+      "description": "Protected download URLs and storage paths"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders"
+    },
+    "/downloadPermissions/{permissionId}": {
+      "schema": { "$ref": "#/entities/DownloadPermission" },
+      "description": "Download access entitlements"
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Customer contact submissions"
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSetting" },
+      "description": "Marketplace payment & operational settings"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Website announcements managed by admins"
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Audit and security event records"
+    }
+  }
+}
